@@ -1162,6 +1162,22 @@ img {
     padding: 22px 0 30px;
   }
 
+  .detail-actions {
+    grid-column: 1 / -1;
+    align-items: stretch;
+    padding-top: 4px;
+  }
+
+  .store {
+    width: 100%;
+  }
+
+  .btn-pill {
+    flex: 1 1 auto;
+    justify-content: center;
+    height: 44px;
+  }
+
   .detail-icon {
     width: 76px;
     height: 76px;
@@ -1252,6 +1268,63 @@ img {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .wrap {
+    padding: 0 18px;
+  }
+
+  .header-inner {
+    height: auto;
+    padding: 12px 18px 10px;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    gap: 8px;
+  }
+
+  .header-right {
+    display: contents;
+  }
+
+  .header-nav {
+    order: 3;
+    width: 100%;
+    gap: 18px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .header-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-link {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .lang-switch {
+    order: 1;
+    height: 30px;
+    margin-left: auto;
+    flex: none;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .section-head {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .search {
+    width: 100%;
+    flex: 1 1 100%;
   }
 }
 
