@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useI18n } from '../i18n/I18nProvider';
 import type { Platform, Product } from '../data/products';
 
 const platformLabel: Record<Platform, string> = {
@@ -8,9 +9,12 @@ const platformLabel: Record<Platform, string> = {
 };
 
 export default function ProductTile({ product }: { product: Product }) {
+  const { t } = useI18n();
   const platforms = product.platforms.map((platform) => platformLabel[platform]).join(' / ');
   const meta =
-    product.category === 'web' ? `网站 · ${product.categoryLabel}` : `${platforms} · ${product.price}`;
+    product.category === 'web'
+      ? `${t.webFallback} · ${product.categoryLabel}`
+      : `${platforms} · ${product.price}`;
 
   return (
     <Link to={`/p/${product.slug}`} className="tile">
@@ -18,7 +22,7 @@ export default function ProductTile({ product }: { product: Product }) {
         <img
           className="tile-icon"
           src={product.icon}
-          alt={`${product.name} 图标`}
+          alt={t.tileAlt(product.name)}
           width={84}
           height={84}
         />
@@ -31,7 +35,7 @@ export default function ProductTile({ product }: { product: Product }) {
       <div className="tile-foot">
         <span className="tile-meta">{meta}</span>
         <span className="tile-more">
-          查看详情
+          {t.tileMore}
           <i aria-hidden="true">›</i>
         </span>
       </div>

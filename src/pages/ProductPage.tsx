@@ -1,7 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { Image } from 'antd';
 import StoreButtons from '../components/StoreButtons';
-import { products } from '../data/products';
+import { useI18n } from '../i18n/I18nProvider';
+import { useProduct } from '../data/useProducts';
 
 const platformName: Record<string, string> = {
   android: 'Android',
@@ -11,14 +12,15 @@ const platformName: Record<string, string> = {
 
 export default function ProductPage() {
   const { slug } = useParams();
-  const product = products.find((item) => item.slug === slug);
+  const { t } = useI18n();
+  const product = useProduct(slug);
 
   if (!product) {
     return (
       <div className="wrap notfound">
-        <h1>没有这个产品</h1>
-        <p>链接可能已失效，回首页看全部产品。</p>
-        <Link to="/">返回全部产品</Link>
+        <h1>{t.notFoundTitle}</h1>
+        <p>{t.notFoundBody}</p>
+        <Link to="/">{t.notFoundBack}</Link>
       </div>
     );
   }
@@ -26,34 +28,34 @@ export default function ProductPage() {
   const platforms = product.platforms.map((platform) => platformName[platform]).join(' / ');
 
   const specs = [
-    { label: '版本', value: product.version },
-    { label: '大小', value: product.size },
-    { label: '语言', value: product.languages },
-    { label: '更新', value: product.updated },
+    { label: t.specVersion, value: product.version },
+    { label: t.specSize, value: product.size },
+    { label: t.specLanguage, value: product.languages },
+    { label: t.specUpdated, value: product.updated },
   ];
 
   const info = [
-    { label: '类别', value: product.categoryLabel },
-    { label: '平台', value: platforms || '网站' },
-    { label: '版本', value: product.version },
-    { label: '更新日期', value: product.updated },
-    { label: '大小', value: product.size },
-    { label: '系统要求', value: product.requirement },
-    { label: '语言', value: product.languages },
-    { label: '价格', value: product.price },
+    { label: t.infoCategory, value: product.categoryLabel },
+    { label: t.infoPlatform, value: platforms || t.webFallback },
+    { label: t.infoVersion, value: product.version },
+    { label: t.infoDate, value: product.updated },
+    { label: t.infoSize, value: product.size },
+    { label: t.infoRequirement, value: product.requirement },
+    { label: t.infoLanguage, value: product.languages },
+    { label: t.infoPrice, value: product.price },
   ];
 
   return (
     <div className="wrap detail">
       <Link className="crumb" to="/">
-        <span aria-hidden="true">‹</span> 全部产品
+        <span aria-hidden="true">‹</span> {t.back}
       </Link>
 
       <header className="detail-head">
         <img
           className="detail-icon"
           src={product.icon}
-          alt={`${product.name} 图标`}
+          alt={t.tileAlt(product.name)}
           width={128}
           height={128}
         />
@@ -61,7 +63,7 @@ export default function ProductPage() {
           <h1>{product.name}</h1>
           <p className="detail-sub">{product.subtitle}</p>
           <p className="detail-dev">
-            开发者 <b>{product.developers}</b>
+            {t.dev} <b>{product.developers}</b>
           </p>
         </div>
         <div className="detail-actions">
@@ -82,8 +84,8 @@ export default function ProductPage() {
       {product.gallery.length > 0 && (
         <section className="section">
           <div className="section-heading">
-            <h2>截图</h2>
-            <span>{product.gallery.length} 张</span>
+            <h2>{t.shots}</h2>
+            <span>{t.shotsCount(product.gallery.length)}</span>
           </div>
           <Image.PreviewGroup>
             <div className="gallery">
@@ -101,16 +103,16 @@ export default function ProductPage() {
       <div className="detail-grid">
         <div className="prose">
           <section>
-            <h2>简介</h2>
+            <h2>{t.about}</h2>
             {product.description.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </section>
 
           <section>
-            <h2>本次更新</h2>
+            <h2>{t.release}</h2>
             <p className="release-meta">
-              版本 {product.releaseNotes.version} · {product.releaseNotes.date}
+              {t.releaseMeta(product.releaseNotes.version, product.releaseNotes.date)}
             </p>
             <ul className="release-list">
               {product.releaseNotes.items.map((item) => (
@@ -120,7 +122,7 @@ export default function ProductPage() {
           </section>
 
           <section>
-            <h2>功能</h2>
+            <h2>{t.features}</h2>
             <dl className="features">
               {product.features.map((feature) => (
                 <div key={feature.title}>
@@ -132,7 +134,7 @@ export default function ProductPage() {
           </section>
 
           <section>
-            <h2>隐私与数据</h2>
+            <h2>{t.privacy}</h2>
             <ul className="privacy">
               {product.privacy.map((line) => (
                 <li key={line}>{line}</li>
@@ -154,7 +156,7 @@ export default function ProductPage() {
       </div>
 
       <div className="detail-foot">
-        <Link to="/">‹ 返回全部产品</Link>
+        <Link to="/">‹ {t.backFoot}</Link>
       </div>
     </div>
   );

@@ -1,17 +1,20 @@
 import { AndroidFilled, AppleFilled, GlobalOutlined } from '@ant-design/icons';
 import type { ReactNode } from 'react';
+import { useI18n } from '../i18n/I18nProvider';
 import type { Platform, Product } from '../data/products';
 
-const storeMeta: Record<Platform, { label: string; icon: ReactNode }> = {
-  android: { label: 'Google Play', icon: <AndroidFilled /> },
-  ios: { label: 'App Store', icon: <AppleFilled /> },
-  web: { label: '访问网站', icon: <GlobalOutlined /> },
-};
-
 export default function StoreButtons({ product }: { product: Product }) {
+  const { t } = useI18n();
+
   if (product.platforms.length === 0) {
     return null;
   }
+
+  const storeMeta: Record<Platform, { label: string; icon: ReactNode }> = {
+    android: { label: 'Google Play', icon: <AndroidFilled /> },
+    ios: { label: 'App Store', icon: <AppleFilled /> },
+    web: { label: t.viewWeb, icon: <GlobalOutlined /> },
+  };
 
   return (
     <div className="store">
@@ -31,7 +34,9 @@ export default function StoreButtons({ product }: { product: Product }) {
         return (
           <span key={platform} className="btn-pill is-soon">
             {meta.icon}
-            <span>{meta.label} · 即将上架</span>
+            <span>
+              {meta.label} · {t.soon}
+            </span>
           </span>
         );
       })}

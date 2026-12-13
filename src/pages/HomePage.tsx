@@ -3,20 +3,17 @@ import { SearchOutlined } from '@ant-design/icons';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMemo, useState } from 'react';
 import ProductTile from '../components/ProductTile';
-import { products } from '../data/products';
-import type { Category } from '../data/products';
+import { useI18n } from '../i18n/I18nProvider';
+import { useProducts } from '../data/useProducts';
 
-type Filter = Category | 'all';
-
-const filterLabel: Record<Filter, string> = {
-  all: '全部产品',
-  app: '应用',
-  web: '网站',
-};
+type Filter = 'all' | 'app' | 'web';
 
 export default function HomePage() {
   const [params] = useSearchParams();
   const [query, setQuery] = useState('');
+  const { t } = useI18n();
+  const products = useProducts();
+
   const raw = params.get('cat');
   const filter: Filter = raw === 'app' || raw === 'web' ? raw : 'all';
 
@@ -29,18 +26,21 @@ export default function HomePage() {
         `${product.name} ${product.subtitle} ${product.summary}`.toLowerCase().includes(keyword);
       return matchCat && matchKeyword;
     });
-  }, [filter, query]);
+  }, [filter, query, products]);
 
   const appCount = products.filter((product) => product.category === 'app').length;
   const webCount = products.filter((product) => product.category === 'web').length;
 
+  const titleText =
+    filter === 'app' ? t.catalogApp : filter === 'web' ? t.catalogWeb : t.catalogAll;
+
   let empty: string | null = null;
   if (visible.length === 0) {
     empty = query.trim()
-      ? `没有找到与「${query.trim()}」相关的产品。`
+      ? t.emptySearch(query.trim())
       : filter === 'web'
-        ? '网站还在准备中，做好后放上来。'
-        : '这个分类暂时没有产品。';
+        ? t.emptyWeb
+        : t.emptyNone;
   }
 
   return (
@@ -51,23 +51,19 @@ export default function HomePage() {
           <h1>
             Product <span>Hub</span>
           </h1>
-          <p>应用与网站都放在这里：看介绍、看截图，按平台拿走下载和访问入口。</p>
+          <p>{t.lead}</p>
           <div className="hero-actions">
             <Link className="btn-cyan" to="/?cat=app">
-              应用
+              {t.btnApp}
             </Link>
             <Link className="btn-pink" to="/?cat=web">
-              网站
+              {t.btnWeb}
             </Link>
           </div>
           <div className="hero-stats">
-            <span>
-              <b>{appCount}</b> 个应用
-            </span>
-            <span>
-              <b>{webCount}</b> 个网站
-            </span>
-            <span>更新于 2026 年 12 月</span>
+            <span>{t.statApps(appCount)}</span>
+            <span>{t.statWebs(webCount)}</span>
+            <span>{t.statUpdated}</span>
           </div>
         </div>
       </section>
@@ -75,7 +71,7 @@ export default function HomePage() {
       <section className="catalog">
         <div className="section-head">
           <h2>
-            {filterLabel[filter]}
+            {titleText}
             <span>{visible.length}</span>
           </h2>
           <Input
@@ -85,8 +81,8 @@ export default function HomePage() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             prefix={<SearchOutlined />}
-            placeholder="搜索产品"
-            aria-label="搜索产品"
+            placeholder={t.searchPlaceholder}
+            aria-label={t.searchAria}
           />
         </div>
 
