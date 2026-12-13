@@ -100,7 +100,7 @@ export const productRecords: ProductRecord[] = [
         categoryLabel: '音乐与音频',
         updated: '2026 年 12 月',
         requirement: 'Android 7.0 或更高版本',
-        languages: '14 种语言',
+        languages: '23 种语言',
         price: '免费 · 可选打赏',
         tags: ['无需账号', '局域网传歌', 'USB DAC'],
         gallery: [
@@ -109,13 +109,12 @@ export const productRecords: ProductRecord[] = [
           { alt: '传歌页：局域网内自动发现另一台设备', caption: '传歌' },
         ],
         releaseNotes: {
-          version: '1.0.1',
+          version: '1.0.2',
           date: '2026 年 12 月',
           items: [
-            '新增西班牙语与葡萄牙语，语言支持扩展到 14 种。',
-            'WiFi 热点传歌的网页界面补齐多语言。',
-            '打赏入口移到通用设置，听歌保持免费。',
-            '修复西语、葡语下选歌弹层标题被截断的问题。',
+            '新增俄语、印地语、意大利语、波兰语、土耳其语、印尼语、越南语、泰语、乌克兰语 9 种语言，语言支持扩展到 23 种。',
+            'WiFi 热点传歌网页同步支持新增语言。',
+            '修复了初始化扫描歌曲为零首的问题。',
           ],
         },
         features: [
@@ -140,8 +139,8 @@ export const productRecords: ProductRecord[] = [
             body: '歌曲、专辑、艺术家、歌单、我喜欢五个分类；LRC 歌词逐行跟随，可切到全屏。',
           },
           {
-            title: '14 种语言',
-            body: '简繁中文、英、西、葡、日、韩、德、法、荷、瑞典、挪威、丹麦、阿拉伯语。',
+            title: '23 种语言',
+            body: '简繁中文、英、俄、西、葡、日、韩、德、法、意、荷、波兰、瑞典、挪威、丹麦、土耳其、印尼、越南、泰、印地、乌克兰、阿拉伯语。',
           },
         ],
         privacy: [
@@ -162,7 +161,7 @@ export const productRecords: ProductRecord[] = [
         categoryLabel: 'Music & Audio',
         updated: 'December 2026',
         requirement: 'Android 7.0 or later',
-        languages: '14 languages',
+        languages: '23 languages',
         price: 'Free · optional tip',
         tags: ['No account', 'LAN transfer', 'USB DAC'],
         gallery: [
@@ -171,13 +170,12 @@ export const productRecords: ProductRecord[] = [
           { alt: 'Transfer screen: another device found on the local network', caption: 'Transfer' },
         ],
         releaseNotes: {
-          version: '1.0.1',
+          version: '1.0.2',
           date: 'December 2026',
           items: [
-            'Added Spanish and Portuguese, bringing language support to 14.',
-            'The Wi-Fi hotspot transfer web page is now fully translated.',
-            'The tip entry moved to general settings; listening stays free.',
-            'Fixed truncated titles in the song picker under Spanish and Portuguese.',
+            'Added Russian, Hindi, Italian, Polish, Turkish, Indonesian, Vietnamese, Thai and Ukrainian — 9 new languages, bringing support to 23.',
+            'The Wi-Fi hotspot transfer web page now covers the new languages too.',
+            'Fixed the library scanning zero songs on first launch.',
           ],
         },
         features: [
@@ -202,8 +200,8 @@ export const productRecords: ProductRecord[] = [
             body: 'Songs, albums, artists, playlists and favourites; LRC lyrics follow line by line and can go full screen.',
           },
           {
-            title: '14 languages',
-            body: 'Chinese (Simplified and Traditional), English, Spanish, Portuguese, Japanese, Korean, German, French, Dutch, Swedish, Norwegian, Danish and Arabic.',
+            title: '23 languages',
+            body: 'Chinese (Simplified and Traditional), English, Russian, Spanish, Portuguese, Japanese, Korean, German, French, Italian, Dutch, Polish, Swedish, Norwegian, Danish, Turkish, Indonesian, Vietnamese, Thai, Hindi, Ukrainian and Arabic.',
           },
         ],
         privacy: [
@@ -224,7 +222,7 @@ export const productRecords: ProductRecord[] = [
         categoryLabel: 'Музыка и аудио',
         updated: 'декабрь 2026',
         requirement: 'Android 7.0 или новее',
-        languages: '14 языков',
+        languages: '23 языка',
         price: 'Бесплатно · донат по желанию',
         tags: ['Без аккаунта', 'Передача по LAN', 'USB DAC'],
         gallery: [
@@ -233,13 +231,12 @@ export const productRecords: ProductRecord[] = [
           { alt: 'Экран передачи: устройство найдено в локальной сети', caption: 'Передача' },
         ],
         releaseNotes: {
-          version: '1.0.1',
+          version: '1.0.2',
           date: 'декабрь 2026',
           items: [
-            'Добавлены испанский и португальский — поддержка выросла до 14 языков.',
-            'Веб-страница передачи через точку доступа Wi-Fi полностью переведена.',
-            'Вход в донат перенесён в общие настройки, прослушивание остаётся бесплатным.',
-            'Исправлено обрезание заголовков в выборе треков для испанского и португальского.',
+            'Добавлены русский, хинди, итальянский, польский, турецкий, индонезийский, вьетнамский, тайский и украинский — 9 новых языков, всего 23.',
+            'Веб-страница передачи через точку доступа Wi-Fi тоже поддерживает новые языки.',
+            'Исправлена проблема, когда при первом запуске сканирование находило 0 треков.',
           ],
         },
         features: [
@@ -264,8 +261,8 @@ export const productRecords: ProductRecord[] = [
             body: 'Песни, альбомы, исполнители, плейлисты и избранное; LRC-тексты идут построчно, можно развернуть на весь экран.',
           },
           {
-            title: '14 языков',
-            body: 'Китайский (упр. и трад.), английский, испанский, португальский, японский, корейский, немецкий, французский, нидерландский, шведский, норвежский, датский и арабский.',
+            title: '23 языка',
+            body: 'Китайский (упр. и трад.), английский, русский, испанский, португальский, японский, корейский, немецкий, французский, итальянский, нидерландский, польский, шведский, норвежский, датский, турецкий, индонезийский, вьетнамский, тайский, хинди, украинский и арабский.',
           },
         ],
         privacy: [
@@ -286,7 +283,7 @@ export const productRecords: ProductRecord[] = [
         categoryLabel: 'Musique et audio',
         updated: 'décembre 2026',
         requirement: 'Android 7.0 ou version ultérieure',
-        languages: '14 langues',
+        languages: '23 langues',
         price: 'Gratuit · don facultatif',
         tags: ['Sans compte', 'Transfert réseau local', 'DAC USB'],
         gallery: [
@@ -295,13 +292,12 @@ export const productRecords: ProductRecord[] = [
           { alt: 'Écran de transfert : un appareil détecté sur le réseau local', caption: 'Transfert' },
         ],
         releaseNotes: {
-          version: '1.0.1',
+          version: '1.0.2',
           date: 'décembre 2026',
           items: [
-            'Ajout de l’espagnol et du portugais : 14 langues prises en charge.',
-            'La page web de transfert par partage de connexion Wi-Fi est entièrement traduite.',
-            'L’entrée pour les dons passe dans les réglages généraux ; l’écoute reste gratuite.',
-            'Correction des titres tronqués dans la fenêtre de choix des morceaux en espagnol et en portugais.',
+            'Ajout du russe, de l’hindi, de l’italien, du polonais, du turc, de l’indonésien, du vietnamien, du thaï et de l’ukrainien : 9 nouvelles langues, 23 au total.',
+            'La page web de transfert par partage de connexion Wi-Fi couvre aussi ces nouvelles langues.',
+            'Correction du scan qui trouvait zéro morceau au premier lancement.',
           ],
         },
         features: [
@@ -326,8 +322,8 @@ export const productRecords: ProductRecord[] = [
             body: 'Morceaux, albums, artistes, playlists et favoris ; les paroles LRC suivent ligne par ligne, en plein écran si besoin.',
           },
           {
-            title: '14 langues',
-            body: 'Chinois (simplifié et traditionnel), anglais, espagnol, portugais, japonais, coréen, allemand, français, néerlandais, suédois, norvégien, danois et arabe.',
+            title: '23 langues',
+            body: 'Chinois (simplifié et traditionnel), anglais, russe, espagnol, portugais, japonais, coréen, allemand, français, italien, néerlandais, polonais, suédois, norvégien, danois, turc, indonésien, vietnamien, thaï, hindi, ukrainien et arabe.',
           },
         ],
         privacy: [
